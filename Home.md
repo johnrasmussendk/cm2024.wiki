@@ -1,3 +1,5 @@
+VOLTCRAFT Charge Manager CM2024 3000 mA
+
 This is updates to https://github.com/KuleRucket/cm2024/wiki
 
 # Added
