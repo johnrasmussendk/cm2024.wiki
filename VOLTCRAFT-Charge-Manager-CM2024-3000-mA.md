@@ -47,9 +47,9 @@ Byte | Description
 05 | **Program Running**. Not-Running(0), Running(1). Or Charging/Discharging active/not active. At least related: When pressing "START PROGRAM" it will be Not-Running(0) for the first minute then afterwards it will be Running(1)
 23 | **Voltage Index**. See [Voltage Index](#voltage-index)
 24 | **Trickle State**. Not-Trickle(0), Trickle(1). Matches Program-state (offset 6) with value Trickle(8). See [Program State](https://github.com/KuleRucket/cm2024/wiki#program-select--state) and [Program State](#program-state) 
-26 | **Slot Status**. See [Slot Status](https://github.com/johnrasmussendk/cm2024/wiki/_new#slot-status)
+26 | **Slot Status**. See [Slot Status](#slot-status)
 27 | **Number of "START PROGRAM"**. The number of "START PROGRAM" for the slot since power up. The number increments on every "START PROGRAM". Counting starts from 0.
-32 | **Maximum Discharge Rate**. The Maximum Discharge Rate as specified at "START PROGRAM". See [Discharge Rate](#discharge-current). Offset 31 is the "Actual Discharge Rate".
+32 | **Maximum Discharge Rate**. The Maximum Discharge Rate as specified at "START PROGRAM". See [Discharge Rate](https://github.com/KuleRucket/cm2024/wiki#discharge-current). Offset 31 is the "Actual Discharge Rate".
 33 | **Step Index**. The "Charge" program has one step. The "Cycle" program has three steps. The step index is the index of the steps of the program. When the program is complete the step index is "max". That is when the "Cycle" program has finished the 3 steps then the step index is 3 (but 4 values: 0-3). Counting starts from 0.
 #
 
