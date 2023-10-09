@@ -105,7 +105,7 @@ The CRC-16-MODBUS implementation is copied from [CRC-16-MODBUS implementation](h
 
 Some online CRC-16-MODBUS calculators [link1](https://crccalc.com/) and [link2](https://www.lammertbies.nl/comm/info/crc-calculation)
 
-The CRC for sending a command is as follows. For details see UsbWorker::cm2024CrcModbus
+The CRC for sending a command is as follows. For details see [UsbWorker::cm2024CrcModbus](https://github.com/johnrasmussendk/cm2024/blob/main/usbworker.cpp)
  * Calculate the CRC-16-MODBUS for the bytes from (and including) offset 0 to (and including) offset 10. A total of 11 bytes. All bytes are 0x00 except the first 2 bytes and the last byte is 0x01.
  * Get the high byte and also the low byte of the CRC-16-MODBUS.
  * Add the high byte to the CRC-16-MODBUS.
