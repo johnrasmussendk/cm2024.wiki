@@ -65,8 +65,8 @@ Value | Description
 ## Voltage Index
 Value | Description
 -- | --
- 9 | Error
-32 | Empty
+ 9 | Error Slot
+32 | Empty Slot
 ### Charge
 When charging, the voltage index relates to the voltage as follows:
 Value | Min (included) | Max (included)
