@@ -44,13 +44,15 @@ The slot argument can only be specified if the format argument is `csv`.
 ## "DAT" Message
 For existing data, see [DAT Message](https://github.com/KuleRucket/cm2024/wiki#dat-message)
 
+Note. The USB data for 7-Cell(9V) batteries should be divided by 10 compared to 1-Cell(1.5V) batteries regarding current, charge capacity and discharge capacity.
+
 Byte | Description
 -- | --
 05 | **Program Running**. Not-Running(0), Running(1). Or Charging/Discharging active/not active. At least related: When pressing "START PROGRAM" it will be Not-Running(0) for the first minute then afterwards it will be Running(1)
 23 | **Voltage Index**. See [Voltage Index](#voltage-index)
 24 | **Trickle State**. Not-Trickle(0), Trickle(1). Matches Program-state (offset 6) with value Trickle(8). See [Program State](https://github.com/KuleRucket/cm2024/wiki#program-select--state) and [Program State](#program-state) 
-26 | **Slot Status**. See [Slot Status](#slot-status)
-27 | **Number of "START PROGRAM"**. The number of "START PROGRAM" for the slot since power up. The number increments on every "START PROGRAM". Counting starts from 0.
+26 | **SD Card Log**. See [SD Card Log](#sd-card-log)
+27 | **Number of completed programs**. The number of completed programs for the slot since power up. The number increments on every "Ready" for a program. Counting starts from 0.
 32 | **Maximum Discharge Rate**. The Maximum Discharge Rate as specified at "START PROGRAM". See [Discharge Rate](https://github.com/KuleRucket/cm2024/wiki#discharge-current). Offset 31 is the "Actual Discharge Rate".
 33 | **Step Index**. The "Charge" program has one step. The "Cycle" program has three steps. The step index is the index of the steps of the program. When the program is complete the step index is "max". That is when the "Cycle" program has finished the 3 steps then the step index is 3 (but 4 values: 0-3). Counting starts from 0.
 #
@@ -68,36 +70,36 @@ Value | Description
  9 | Error Slot
 32 | Empty Slot
 ### Charge
-When charging, the voltage index relates to the voltage as follows:
-Value | Min (included) | Max (included)
--- | -- | --
- 2 |  0.000V  | 1.375V
- 3 |  1.376V  | 1.390V
- 4 |  1.391V  | 1.405V
- 5 |  1.406V  | 1.420V
- 6 |  1.421V  | 1.510V
- 7 | Finished | Finished
+NiMH/CD: When charging, the voltage index relates to the voltage as follows:
+Value | 1-Cell(1.5V): Min (included) | 1-Cell(1.5V): Max (included) | 7-Cell(9V): Min (included) | 7-Cell(9V): Max (included)
+-- | -- | -- | -- | --
+ 2 |  0.000V  |  1.375V  |  0.000V  |  9.625V
+ 3 |  1.376V  |  1.390V  |  9.626V  |  9.730V
+ 4 |  1.391V  |  1.405V  |  9.731V  |  9.835V
+ 5 |  1.406V  |  1.420V  |  9.836V  |  9.940V
+ 6 |  1.421V  |  1.530V  |  9.941V  | 10.710V
+ 7 | Finished | Finished | Finished | Finished
 #
 
 ### Discharge
-When discharging, the voltage index relates to the voltage as follows:
-Value | Min (included) | Max (included)
--- | -- | --
- 2 | Finished | Finished
- 3 |  0.000V  | 1.250V
- 4 |  1.251V  | 1.270V
- 5 |  1.271V  | 1.285V
- 6 |  1.286V  | 1.300V
- 7 |  1.301V  | 1.510V
+NiMH/CD: When discharging, the voltage index relates to the voltage as follows:
+Value | 1-Cell(1.5V): Min (included) | 1-Cell(1.5V): Max (included) | 7-Cell(9V): Min (included) | 7-Cell(9V): Max (included)
+-- | -- | -- | -- | --
+ 2 | Finished | Finished | Finished | Finished
+ 3 |  0.000V  |  1.250V  |  0.000V  |  8.750V
+ 4 |  1.251V  |  1.270V  |  8.751V  |  8.890V
+ 5 |  1.271V  |  1.285V  |  8.891V  |  8.995V
+ 6 |  1.286V  |  1.300V  |  8.996V  |  9.100V
+ 7 |  1.301V  |  1.530V  |  9.101V  | 10.710
 #
 
-## Slot Status
+## SD Card Log
 Value | Description
 -- | --
-00 | Empty Slot.
-01 | Program running.
-02 | Determinating. Program just started within 5 seconds.
-04 | Program finished
+00 | SD Log none.
+01 | SD Log running.
+02 | SD Log create. Program just started within 5 seconds.
+04 | SD Log finished.
 #
 
 # CRC for Write Command
