@@ -53,7 +53,7 @@ Byte | Description
 24 | **Trickle State**. Not-Trickle(0), Trickle(1). Matches Program-state (offset 6) with value Trickle(8). See [Program State](https://github.com/KuleRucket/cm2024/wiki#program-select--state) and [Program State](#program-state) 
 26 | **SD Card Log**. See [SD Card Log](#sd-card-log)
 27 | **Number of completed programs**. The number of completed programs for the slot since power up. The number increments on every "Ready" for a program. Counting starts from 0.
-32 | **Maximum Discharge Rate**. The Maximum Discharge Rate as specified at "START PROGRAM". See [Discharge Rate](https://github.com/KuleRucket/cm2024/wiki#discharge-current). Offset 31 is the "Actual Discharge Rate".
+32 | **Maximum Discharge Rate**. The Maximum Discharge Rate as entered by the user at "START PROGRAM". See [Discharge Rate](https://github.com/KuleRucket/cm2024/wiki#discharge-current). Offset 31 is also related to the Discharge Rate - needs more investigation
 33 | **Step Index**. The "Charge" program has one step. The "Cycle" program has three steps. The step index is the index of the steps of the program. When the program is complete the step index is "max". That is when the "Cycle" program has finished the 3 steps then the step index is 3 (but 4 values: 0-3). Counting starts from 0.
 #
 
@@ -96,9 +96,10 @@ Value | 1-Cell(1.5V): Min (included) | 1-Cell(1.5V): Max (included) | 7-Cell(9V)
 ## SD Card Log
 Value | Description
 -- | --
-00 | SD Log none.
-01 | SD Log running.
-02 | SD Log create. Program just started within 5 seconds.
+00 | SD Log None.
+01 | SD Log Active.
+02 | SD Log Inactive(Program not running)
+03 | SD Log Finish-Discharged. Step is Ready-Discharged. 0.901V <= voltage. After the program completed the voltage has not changed yet - needs more investigation
 04 | SD Log finished.
 #
 
