@@ -44,7 +44,10 @@ The slot argument can only be specified if the format argument is `csv`.
 ## "DAT" Message
 For existing data, see [DAT Message](https://github.com/KuleRucket/cm2024/wiki#dat-message)
 
-Note. The USB data for 7-Cell(9V) batteries should be divided by 10 compared to 1-Cell(1.5V) batteries regarding current, charge capacity and discharge capacity.
+**Note-1** The USB data for 7-Cell(9V) batteries should be divided by 10 compared to 1-Cell(1.5V) batteries regarding current, charge capacity and discharge capacity.
+
+**Note-2** Regarding "the encoded value is always a bit higher" for "Charge capacity in mAh", offset 04-05 of [Start Program](https://github.com/KuleRucket/cm2024/wiki#start-program).
+It might be the high byte being added. The difference of the value 4E 20 (20,000) and the value is 4E 6E (20,078) is 4E, which is the high byte. Similar to the high byte being added in [CRC for Write Command](#crc-for-write-command)
 
 Byte | Description
 -- | --
